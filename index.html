@@ -144,21 +144,21 @@
     }
   </style>
   <!-- NBL Web & Mobile App Icons / PWA / Open Graph -->
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NBL" />
   <meta property="og:title" content="Natura Backstage League — Everyone in." />
   <meta property="og:description" content="After Dark · Inside the Glass. Live court scoring, rotation, and leaderboard." />
-  <meta property="og:image" content="/icons/og-cover-1200x630.png" />
+  <meta property="og:image" content="./icons/og-cover-1200x630.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="/icons/og-cover-1200x630.png" />
+  <meta name="twitter:image" content="./icons/og-cover-1200x630.png" />
 </head>
 <body class="court-grid-bg min-h-screen antialiased selection:bg-[#E4E932] selection:text-[#000000]">
 
@@ -1184,8 +1184,8 @@
           <span id="activeOfficerBanner" class="font-extrabold text-[#E4E932] truncate">Open</span>
         </div>
         <div>
-          <label class="block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8C8C8C] mb-1">Your Name (Optional)</label>
-          <input id="officerNameInput" type="text" maxlength="24" placeholder="Contoh: Mas Arsy" class="w-full h-10 rounded-[3px] bg-[#000000] border border-white/20 px-3 text-xs font-bold text-[#F2F2F2] focus:outline-none focus:border-[#E4E932]" />
+          <label class="block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8C8C8C] mb-1">Operator Name</label>
+          <input id="officerNameInput" type="text" maxlength="24" placeholder="Contoh: Rizki / Scorekeeper" class="w-full h-10 rounded-[3px] bg-[#000000] border border-white/20 px-3 text-xs font-bold text-[#F2F2F2] focus:outline-none focus:border-[#E4E932]" />
         </div>
         <div>
           <label class="block text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8C8C8C] mb-1">Enter Officer PIN</label>
@@ -4558,8 +4558,8 @@
       const errEl = document.getElementById('pinError');
       const pin = document.getElementById('pinInput').value.trim();
       const inputName = (document.getElementById('officerNameInput')?.value || '').trim();
-      if (!pin) {
-        if (errEl) { errEl.textContent = 'Masukkan PIN terlebih dahulu.'; errEl.classList.remove('hidden'); }
+      if (!inputName || !pin) {
+        if (errEl) { errEl.textContent = 'Isi nama operator (contoh: Rizki / Scorekeeper) dan PIN.'; errEl.classList.remove('hidden'); }
         return;
       }
       if (errEl) errEl.classList.add('hidden');
@@ -4575,7 +4575,10 @@
           detectedRole = r === 'ADMIN' ? 'admin' : 'court';
           serverOperator = resp.operator || '';
         } else if (resp && resp.error && errEl) {
-          errEl.textContent = resp.error;
+          const code = String(resp.error);
+          if (code === 'LOCKED_OUT') errEl.textContent = 'Terlalu banyak percobaan salah. Tunggu 15 menit.';
+          else if (code === 'UNAUTHORIZED_PIN') errEl.textContent = 'Nama atau PIN tidak cocok. Gunakan nama terdaftar (misal: Rizki atau Scorekeeper).';
+          else errEl.textContent = code;
           errEl.classList.remove('hidden');
           if (btn) { btn.disabled = false; btn.textContent = origLabel; }
           return;
@@ -4702,7 +4705,7 @@
     });
     renderAll();
     switchTab('home');
-    setTimeout(openLiveBriefPopup, 320);
+    if (state.gameStarted) { setTimeout(openLiveBriefPopup, 320); }
   
     document.getElementById('btnTakeOverOfficer')?.addEventListener('click', () => {
       if (typeof openPinModal === 'function') openPinModal(null);
