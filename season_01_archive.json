@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "season_id": "S01",
+  "league": "Backstage Padel League (BPL)",
+  "format": "Americano Series — 21 Pts",
+  "tagline": "No Lob. Just Smash.",
+  "duration": "8 Minggu Aktif + 1 Minggu Playoffs BO3",
+  "status": "ARCHIVED_READ_ONLY",
+  "champion": {
+    "id": "PAD-01",
+    "name": "Mas Abi",
+    "legacy_badge": "★ S01",
+    "ppg": 15.0,
+    "pf": 120,
+    "pa": 72,
+    "win_rate": 0.75
+  },
+  "awards": [
+    { "code": "CLEAN_SWEEP", "label": "CLEAN SWEEP", "winner": "Mas Arsy", "stat": "+14 Margin" },
+    { "code": "IRON_WALL", "label": "IRON WALL", "winner": "Mas Abi", "stat": "6.0 PA/G" },
+    { "code": "GOLDEN_PAIR", "label": "GOLDEN PAIR", "winner": "Mas Arsy & Mas Andra", "stat": "3× Win" },
+    { "code": "COLD_SEAT", "label": "COLD SEAT", "winner": "Mas Ncop", "stat": "7.5 PPG" }
+  ],
+  "iconic_moments": [
+    { "round": "R07", "title": "Deuce Tie-Break Night Rally", "detail": "Mas Abi & Mbak Andari mengunci 11-10 di poin penentu Center Court." },
+    { "round": "R14", "title": "Golden Pair Comeback", "detail": "Mas Arsy & Mas Andra membalikkan defisit 4-10 menjadi kemenangan 14-7." },
+    { "round": "FIN", "title": "Championship Lock-In", "detail": "Selisih 0.4 PPG ditentukan lewat Head-to-Head Tie-Breaker pekan terakhir." }
+  ],
+  "final_standings": [
+    { "rank": 1, "id": "PAD-01", "name": "Mas Abi", "badge": "★ S01", "ppg": 15.0, "pf": 120, "diff": 48, "trend": "NEW" },
+    { "rank": 2, "id": "PAD-03", "name": "Mbak Andari", "badge": "", "ppg": 14.6, "pf": 117, "diff": 39, "trend": "UP" },
+    { "rank": 3, "id": "PAD-04", "name": "Mas Arsy", "badge": "", "ppg": 14.0, "pf": 112, "diff": 31, "trend": "UP" },
+    { "rank": 4, "id": "PAD-02", "name": "Mas Rizki", "badge": "", "ppg": 12.8, "pf": 102, "diff": 14, "trend": "DOWN" },
+    { "rank": 5, "id": "PAD-10", "name": "Mas Andra", "badge": "", "ppg": 11.9, "pf": 95, "diff": 6, "trend": "NEW" }
+  ]
+}

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>NBL — Americano Series · Flagship Ecosystem Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23000000%22/%3E%3Cpath%20d%3D%22M%2015%2058%20V%2015%20H%2085%20V%2085%20H%2042%22%20stroke%3D%22%23F2F2F2%22%20stroke-width%3D%2213%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2212.5%22%20fill%3D%22%23E4E932%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #121212;
+    --surface2: #1C1C1C;
+    --line: rgba(242, 242, 242, 0.12);
+    --text: #F2F2F2;
+    --muted: #8C8C8C;
+    --solar: #E4E932;
+    --red: #BE0027;
+    --red-hi: #BE0027;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .display {
+    font-family: "Barlow Condensed", "Arial Narrow", "Impact", sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 14px 48px; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: var(--bg); z-index: 20; padding-top: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border: 1.5px solid var(--solar); border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface); font-weight: 900; font-size: 13px; color: var(--solar);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 8px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface2); color: var(--text);
+  }
+  .badge.solar { background: var(--solar); color: #000000; border-color: var(--solar); }
+  .badge.red { border-color: var(--red); color: var(--red-hi); background: #1C1C1C; }
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 18px;
+  }
+  .tab {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 3px; padding: 10px 6px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center;
+  }
+  .tab.active { background: var(--solar); color: #000000; border-color: var(--solar); }
+  .tab:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--solar); outline-offset: 2px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .card.hero { border-color: rgba(228, 233, 50, 0.55); }
+  .card-title {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 680px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: var(--surface2); border: 1px solid var(--line); border-radius: 3px; padding: 12px;
+  }
+  .kpi .lbl { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .kpi .val { font-size: 24px; font-weight: 900; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .kpi .val.solar { color: var(--solar); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--line);
+  }
+  td { padding: 10px 6px; border-bottom: 1px solid rgba(242, 242, 242, 0.06); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .trend-up { color: var(--solar); font-weight: 800; font-size: 11px; }
+  .trend-down { color: var(--red-hi); font-weight: 800; font-size: 11px; }
+  .trend-new { color: var(--text); font-weight: 800; font-size: 10px; background: var(--surface2); padding: 2px 5px; border-radius: 3px; border: 1px solid var(--line); }
+  .btn {
+    background: var(--solar); color: #000000; border: none; border-radius: 3px;
+    padding: 10px 14px; font-weight: 900; font-size: 11px; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+  }
+  .btn.ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--line); }
+  .input, select {
+    width: 100%; background: #000000; color: var(--text); border: 1px solid var(--line);
+    border-radius: 3px; padding: 9px 10px; font-size: 13px;
+  }
+  .feed-item {
+    padding: 10px 0; border-bottom: 1px solid rgba(242, 242, 242, 0.06);
+    display: flex; flex-direction: column; gap: 4px; font-size: 13px;
+  }
+  .feed-item:last-child { border-bottom: none; }
+  .meta { font-size: 11px; color: var(--muted); }
+  .award-box {
+    background: var(--surface2); border: 1px solid var(--line); border-radius: 3px; padding: 12px;
+  }
+  .award-box .tag { font-size: 10px; font-weight: 900; letter-spacing: 0.12em; color: var(--solar); }
+  .award-box .name { font-size: 16px; font-weight: 900; margin-top: 4px; }
+  .award-box .stat { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .timeline-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--surface2);
+    margin-bottom: 6px; font-size: 12px;
+  }
+  .timeline-row.playoff { border-color: var(--solar); }
+  .preview-wrap {
+    display: flex; justify-content: center; background: #000000;
+    border: 1px solid var(--line); border-radius: 4px; padding: 12px;
+  }
+  #rivalryCanvas {
+    width: 100%; max-width: 240px; height: auto; border: 1px solid var(--line); border-radius: 3px;
+  }
+  .note { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .oracle-btn {
+    flex: 1; background: #000000; color: var(--text); border: 1px solid var(--line);
+    border-radius: 3px; padding: 10px; font-weight: 800; font-size: 12px; cursor: pointer;
+  }
+  .oracle-btn.picked { border-color: var(--solar); color: var(--solar); background: rgba(228, 233, 50, 0.08); }
+</style>
+  <!-- NBL Web & Mobile App Icons / PWA / Open Graph -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NBL" />
+  <meta property="og:title" content="Natura Backstage League — Everyone in." />
+  <meta property="og:description" content="After Dark · Inside the Glass. Live court scoring, rotation, and leaderboard." />
+  <meta property="og:image" content="/icons/og-cover-1200x630.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/icons/og-cover-1200x630.png" />
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" style="display:flex;align-items:center;justify-content:center;background:#000000;border:1px solid rgba(242,242,242,0.18);width:40px;height:40px;padding:0;" aria-label="NBL Open Box Logo"><svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M 15 60 V 15 H 85 V 85 H 40" stroke="#F2F2F2" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/><circle cx="50" cy="50" r="11" fill="#E4E932"/></svg></div>
+      <div>
+        <div class="display" style="font-size:18px;font-weight:900;line-height:1;">Natura Backstage League</div>
+        <div class="meta">Everyone in. · Equal ground. High stakes.</div>
+      </div>
+    </div>
+    <span class="badge solar" id="nextIdBadge">NEXT: NBL-005</span>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Navigasi Ekosistem NBL">
+    <button class="tab active" data-tab="live" role="tab" aria-selected="true">Live App</button>
+    <button class="tab" data-tab="studio" role="tab" aria-selected="false">Studio &amp; Oracle</button>
+    <button class="tab" data-tab="archive" role="tab" aria-selected="false">Season Archive</button>
+    <button class="tab" data-tab="next" role="tab" aria-selected="false">Next Season Hub</button>
+  </nav>
+
+  <!-- TAB 1: LIVE APP -->
+  <section id="panel-live" class="panel active">
+    <div class="grid-4" style="margin-bottom:14px;">
+      <div class="kpi"><div class="lbl">Next Match ID</div><div class="val solar" id="kpiNextId">NBL-005</div></div>
+      <div class="kpi"><div class="lbl">Mystery Vault</div><div class="val" id="kpiBonus">MYSTERY</div></div>
+      <div class="kpi"><div class="lbl">Peserta Aktif</div><div class="val">12</div></div>
+      <div class="kpi"><div class="lbl">Format Skor</div><div class="val">21 Pts</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Klasemen Live (Season 02)</span>
+        <span class="badge">HARD RESET + SOFT LEGACY</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Pemain</th><th>Trend</th><th>PPG</th><th>PF</th><th>Diff</th></tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Momentum Telemetry — Top 5 Poin Kumulatif</span>
+        <span class="badge">INLINE SVG · 0 CDN</span>
+      </div>
+      <div id="svgChartMount"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Feed Riwayat &amp; Post-Match Quote Capsule</span>
+        <span class="badge">MAX 80 CHAR · ANTI-XSS</span>
+      </div>
+      <form id="quoteForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <select id="quoteAuthor" style="width:160px;"></select>
+        <input id="quoteInput" class="input" style="flex:1;min-width:180px;" maxlength="80" placeholder="Komentar singkat post-match (maks. 80 karakter)..." required />
+        <button class="btn" type="submit">Kirim</button>
+      </form>
+      <div id="feedBody"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STUDIO & ORACLE -->
+  <section id="panel-studio" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <span>Rivalry Card Studio</span>
+          <span class="badge solar">1080×1920 PNG</span>
+        </div>
+        <div style="display:grid;gap:8px;margin-bottom:12px;">
+          <label class="meta">Sudut Solar (Challenger A)</label>
+          <select id="rivA"></select>
+          <label class="meta">Sudut AdiWhite (Challenger B)</label>
+          <select id="rivB"></select>
+          <label class="meta">Judul Duel</label>
+          <input id="rivTag" class="input" maxlength="32" value="REMATCH CENTER COURT" />
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button class="btn" id="btnDrawRivalry" type="button" style="flex:1;">Render Kartu</button>
+            <button class="btn ghost" id="btnDownloadRivalry" type="button">Download PNG</button>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <canvas id="rivalryCanvas" width="1080" height="1920"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Live Pick'em / Oracle Board</span>
+          <span class="badge">NON-LIGA</span>
+        </div>
+        <p class="note">Tebak pemenang duel utama saat ronde sedang berlangsung. Tidak mengubah klasemen atau poin utama.</p>
+        <div style="border:1px solid var(--line);border-radius:3px;padding:12px;background:var(--surface2);margin:12px 0;">
+          <div class="meta" style="margin-bottom:6px;">DUEL UTAMA · CENTER COURT · 21 PTS</div>
+          <div class="display" style="font-size:20px;font-weight:900;margin-bottom:10px;">Mas Abi &amp; Mbak Andari VS Mas Arsy &amp; Mas Rizki</div>
+          <div style="display:flex;gap:8px;">
+            <button class="oracle-btn" data-pick="A" type="button">TIM A (Abi / Andari)</button>
+            <button class="oracle-btn" data-pick="B" type="button">TIM B (Arsy / Rizki)</button>
+          </div>
+          <div id="oracleStatus" class="note" style="margin-top:10px;"></div>
+        </div>
+        <div class="card-title" style="margin-top:14px;"><span>Distribusi Voting Simulasi</span></div>
+        <div class="kpi" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+            <span>TIM A</span><span id="votePctA" style="color:var(--solar);">55%</span>
+          </div>
+          <div style="height:6px;background:#000;border-radius:2px;margin-top:6px;overflow:hidden;">
+            <div id="voteBarA" style="height:100%;width:55%;background:var(--solar);"></div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+            <span>TIM B</span><span id="votePctB">45%</span>
+          </div>
+          <div style="height:6px;background:#000;border-radius:2px;margin-top:6px;overflow:hidden;">
+            <div id="voteBarB" style="height:100%;width:45%;background:var(--text);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SEASON ARCHIVE (READ-ONLY MUSEUM) -->
+  <section id="panel-archive" class="panel">
+    <div class="card hero">
+      <div class="card-title">
+        <span>Season 01 Archive — Mode Museum Read-Only</span>
+        <span class="badge">JSON STATIS · 0 BACA SHEET</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;">
+        <div>
+          <div class="meta">CHAMPION · NATURA BACKSTAGE LEAGUE S01</div>
+          <div class="display" style="font-size:40px;font-weight:900;line-height:1;color:var(--solar);" id="archChampName">Mas Abi S01</div>
+          <div class="note" id="archChampStats" style="margin-top:4px;"></div>
+        </div>
+        <span class="badge red">ARCHIVED · READ ONLY</span>
+      </div>
+    </div>
+
+    <div class="grid-4" id="archAwards" style="margin-bottom:14px;"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>Top 3 Iconic Moments</span></div>
+        <div id="archMoments"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Final Standings Snapshot</span></div>
+        <table>
+          <thead><tr><th>#</th><th>Pemain</th><th>PPG</th><th>PF</th><th>Diff</th></tr></thead>
+          <tbody id="archStandings"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: NEXT SEASON HUB -->
+  <section id="panel-next" class="panel">
+    <div class="card hero">
+      <div class="card-title">
+        <span>Next Season Hub — Roadmap 2 Bulan</span>
+        <span class="badge solar">8 MINGGU + PLAYOFFS BO3</span>
+      </div>
+      <p class="note" style="margin:0;">Setiap pergantian musim menerapkan <strong>Hard Reset poin ke 0</strong> dan <strong>Soft Legacy</strong> (Arsip Museum permanen, lencana juara <code>S01</code>, serta rekor <em>all-time</em> tetap tersimpan).</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span>Timeline Musim (8 + 1 Minggu)</span></div>
+        <div class="timeline-row"><span><strong>Minggu 1</strong> · Placement Week</span><span class="badge">Bebas Penalti</span></div>
+        <div class="timeline-row"><span><strong>Minggu 2–4</strong> · Regular Rally Phase I</span><span class="badge">21 Pts</span></div>
+        <div class="timeline-row"><span><strong>Minggu 5–7</strong> · Mid-Season Shuffle</span><span class="badge">Balance Match</span></div>
+        <div class="timeline-row"><span><strong>Minggu 8</strong> · Clutch Bounty Finale</span><span class="badge solar">Bounty ×1.5</span></div>
+        <div class="timeline-row playoff"><span><strong>Minggu 9</strong> · Off-Season Playoffs Top 4</span><span class="badge solar">BO3</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Seasonal Balance Patch</span></div>
+        <div class="award-box" style="margin-bottom:8px;">
+          <div class="tag">PATCH 01 · PLACEMENT WEEK</div>
+          <div class="name">Grace Week Pembuka</div>
+          <div class="stat">Absen di Minggu 1 tidak terkena penalti keaktifan agar pemain baru nyaman masuk.</div>
+        </div>
+        <div class="award-box" style="margin-bottom:8px;">
+          <div class="tag">PATCH 02 · CLUTCH BOUNTY</div>
+          <div class="name">Pekan Penentu Minggu 8</div>
+          <div class="stat">Kemenangan margin ketat (≤ 2 poin) mendapat bonus bounty papan momentum.</div>
+        </div>
+        <div class="award-box">
+          <div class="tag">PATCH 03 · H2H TIE-BREAKER</div>
+          <div class="name">Penentu Top 4 Playoffs</div>
+          <div class="stat">Jika PPG sama di posisi 4, tiket Playoffs ditentukan dari rekor Head-to-Head langsung.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const ARCHIVE_S01 = {
+  season_id: 'S01',
+  champion: { name: 'Mas Abi', legacy_badge: 'S01', ppg: 15.0, pf: 120, pa: 72, win_rate: 0.75 },
+  awards: [
+    { label: 'CLEAN SWEEP', winner: 'Mas Arsy', stat: '+14 Margin' },
+    { label: 'IRON WALL', winner: 'Mas Abi', stat: '6.0 PA/G' },
+    { label: 'GOLDEN PAIR', winner: 'Mas Arsy & Mas Andra', stat: '3× Win' },
+    { label: 'COLD SEAT', winner: 'Mas Ncop', stat: '7.5 PPG' }
+  ],
+  iconic_moments: [
+    { round: 'R07', title: 'Deuce Tie-Break Night Rally', detail: 'Mas Abi & Mbak Andari mengunci 11-10 di poin penentu Center Court.' },
+    { round: 'R14', title: 'Golden Pair Comeback', detail: 'Mas Arsy & Mas Andra membalikkan defisit 4-10 menjadi kemenangan 14-7.' },
+    { round: 'FIN', title: 'Championship Lock-In', detail: 'Selisih 0.4 PPG ditentukan lewat Head-to-Head Tie-Breaker pekan terakhir.' }
+  ],
+  final_standings: [
+    { rank: 1, name: 'Mas Abi', badge: 'S01', ppg: 15.0, pf: 120, diff: 48 },
+    { rank: 2, name: 'Mbak Andari', badge: '', ppg: 14.6, pf: 117, diff: 39 },
+    { rank: 3, name: 'Mas Arsy', badge: '', ppg: 14.0, pf: 112, diff: 31 },
+    { rank: 4, name: 'Mas Rizki', badge: '', ppg: 12.8, pf: 102, diff: 14 },
+    { rank: 5, name: 'Mas Andra', badge: '', ppg: 11.9, pf: 95, diff: 6 }
+  ]
+};
+
+const PLAYERS = [
+  { id: 'PAD-01', name: 'Mas Abi', badge: 'S01', trend: 'UP', ppg: 15.0, pf: 60, diff: 21, series: [15, 29, 44, 60] },
+  { id: 'PAD-03', name: 'Mbak Andari', badge: '', trend: 'UP', ppg: 14.5, pf: 58, diff: 16, series: [14, 28, 43, 58] },
+  { id: 'PAD-04', name: 'Mas Arsy', badge: '', trend: 'NEW', ppg: 14.0, pf: 56, diff: 14, series: [12, 26, 41, 56] },
+  { id: 'PAD-02', name: 'Mas Rizki', badge: '', trend: 'DOWN', ppg: 12.5, pf: 50, diff: 7, series: [13, 25, 38, 50] },
+  { id: 'PAD-10', name: 'Mas Andra', badge: '', trend: 'UP', ppg: 11.8, pf: 47, diff: 4, series: [11, 22, 35, 47] }
+];
+
+const MATCHES = [
+  { matchId: 'NBL-001', round: 1, court: 'Center Court', text: 'Mas Abi & Mbak Andari vs Mas Rizki & Mas Andra', score: '14–7', quote: 'Serve tajam langsung bikin tempo tinggi.', author: 'Mas Abi' },
+  { matchId: 'NBL-002', round: 2, court: 'Glass Court', text: 'Mas Arsy & Mas Andra vs Mas Rizki & Mas Ncop', score: '15–6', quote: 'No lob, cuma smash sampai titik terakhir.', author: 'Mas Arsy' },
+  { matchId: 'NBL-003', round: 3, court: 'Center Court', text: 'Mas Abi & Mas Arsy vs Mbak Andari & Mas Rizki', score: '12–9', quote: 'Rally panjang paling seru malam ini.', author: 'Mbak Andari' },
+  { matchId: 'NBL-004', round: 4, court: 'Glass Court', text: 'Mbak Andari & Mas Andra vs Mas Abi & Mas Rizki', score: '11–10', quote: 'Menang tipis lewat golden point!', author: 'Mas Andra' }
+];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function reconcileNextId(list) {
+  let maxN = 0;
+  list.forEach(m => {
+    const hit = String(m.matchId || '').match(/(\d+)$/);
+    if (hit) maxN = Math.max(maxN, parseInt(hit[1], 10));
+  });
+  const next = maxN + 1;
+  return 'NBL-' + String(next).padStart(3, '0');
+}
+
+function renderLive() {
+  const nextId = reconcileNextId(MATCHES);
+  document.getElementById('nextIdBadge').textContent = 'NEXT: ' + nextId;
+  document.getElementById('kpiNextId').textContent = nextId;
+
+  const sb = document.getElementById('standingsBody');
+  sb.innerHTML = PLAYERS.map((p, idx) => {
+    const trHtml = p.trend === 'UP'
+      ? '<span class="trend-up">▲</span>'
+      : (p.trend === 'DOWN' ? '<span class="trend-down">▼</span>' : '<span class="trend-new">NEW</span>');
+    const bHtml = p.badge ? ' <span class="badge solar" style="padding:1px 5px;font-size:9px;">' + escapeHtml(p.badge) + '</span>' : '';
+    return '<tr><td><strong>' + (idx + 1) + '</strong></td><td>' + escapeHtml(p.name) + bHtml + '</td><td>' + trHtml + '</td><td><strong>' + p.ppg.toFixed(1) + '</strong></td><td>' + p.pf + '</td><td style="color:' + (p.diff >= 0 ? 'var(--solar)' : 'var(--red-hi)') + ';">' + (p.diff > 0 ? '+' : '') + p.diff + '</td></tr>';
+  }).join('');
+
+  renderSvgTelemetry();
+  renderFeed();
+}
+
+function renderSvgTelemetry() {
+  const W = 680, H = 200, padL = 36, padR = 16, padT = 16, padB = 28;
+  const maxY = 65;
+  const rounds = ['R1', 'R2', 'R3', 'R4'];
+  const colors = ['#E4E932', '#F2F2F2', '#D4D4D8', '#8C8C8C', '#BE0027'];
+  const xAt = i => padL + (i / (rounds.length - 1)) * (W - padL - padR);
+  const yAt = v => padT + (1 - v / maxY) * (H - padT - padB);
+
+  let grid = '';
+  [0, 20, 40, 60].forEach(g => {
+    const y = yAt(g).toFixed(1);
+    grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(242,242,242,0.08)" />';
+    grid += '<text x="' + (padL - 8) + '" y="' + (Number(y) + 4) + '" fill="#8C8C8C" font-size="10" text-anchor="end">' + g + '</text>';
+  });
+  rounds.forEach((r, i) => {
+    grid += '<text x="' + xAt(i).toFixed(1) + '" y="' + (H - 8) + '" fill="#8C8C8C" font-size="10" text-anchor="middle">' + r + '</text>';
+  });
+
+  const lines = PLAYERS.map((p, idx) => {
+    const pts = p.series.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    return '<polyline fill="none" stroke="' + colors[idx] + '" stroke-width="' + (idx === 0 ? '3' : '1.8') + '" points="' + pts + '" />';
+  }).join('');
+
+  const legend = PLAYERS.map((p, idx) =>
+    '<span style="display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#F2F2F2;margin-right:10px;">' +
+    '<i style="display:inline-block;width:10px;height:3px;background:' + colors[idx] + ';"></i>' + escapeHtml(p.name) + '</span>'
+  ).join('');
+
+  document.getElementById('svgChartMount').innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;">' + grid + lines + '</svg>' +
+    '<div style="margin-top:8px;flex-wrap:wrap;display:flex;gap:4px;">' + legend + '</div>';
+}
+
+function renderFeed() {
+  const fb = document.getElementById('feedBody');
+  fb.innerHTML = MATCHES.slice().reverse().map(m =>
+    '<div class="feed-item">' +
+    '<div style="display:flex;justify-content:space-between;gap:8px;"><strong>' + escapeHtml(m.matchId) + ' · ' + escapeHtml(m.text) + '</strong><span style="color:var(--solar);font-weight:900;">' + escapeHtml(m.score) + '</span></div>' +
+    '<div class="meta">R' + m.round + ' · ' + escapeHtml(m.court) + '</div>' +
+    '<div style="font-size:12px;color:#D4D4D8;">&ldquo;' + escapeHtml(m.quote) + '&rdquo; — <strong>' + escapeHtml(m.author) + '</strong></div>' +
+    '</div>'
+  ).join('');
+}
+
+function drawRivalryCard() {
+  const c = document.getElementById('rivalryCanvas');
+  const ctx = c.getContext('2d');
+  const pA = PLAYERS.find(p => p.id === document.getElementById('rivA').value) || PLAYERS[0];
+  const pB = PLAYERS.find(p => p.id === document.getElementById('rivB').value) || PLAYERS[2];
+  const tag = String(document.getElementById('rivTag').value || 'REMATCH CENTER COURT').toUpperCase().slice(0, 32);
+
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, 1080, 1920);
+  ctx.fillStyle = '#E4E932';
+  ctx.fillRect(60, 60, 960, 18);
+  ctx.strokeStyle = 'rgba(242,242,242,0.16)';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(60, 60, 960, 1800);
+
+  ctx.fillStyle = '#F2F2F2';
+  ctx.font = '900 44px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('NATURA BACKSTAGE LEAGUE', 540, 165);
+  ctx.fillStyle = '#E4E932';
+  ctx.font = '800 30px sans-serif';
+  ctx.fillText(tag, 540, 225);
+
+  ctx.fillStyle = '#121212';
+  ctx.fillRect(100, 340, 880, 420);
+  ctx.strokeStyle = '#E4E932';
+  ctx.strokeRect(100, 340, 880, 420);
+  ctx.fillStyle = '#E4E932';
+  ctx.font = '900 92px sans-serif';
+  ctx.fillText(pA.name.toUpperCase(), 540, 520);
+  ctx.fillStyle = '#F2F2F2';
+  ctx.font = '700 42px sans-serif';
+  ctx.fillText(pA.ppg.toFixed(1) + ' PPG · ' + pA.pf + ' PF', 540, 620);
+
+  ctx.fillStyle = '#BE0027';
+  ctx.fillRect(420, 860, 240, 120);
+  ctx.fillStyle = '#F2F2F2';
+  ctx.font = '900 72px sans-serif';
+  ctx.fillText('VS', 540, 945);
+
+  ctx.fillStyle = '#121212';
+  ctx.fillRect(100, 1080, 880, 420);
+  ctx.strokeStyle = '#F2F2F2';
+  ctx.strokeRect(100, 1080, 880, 420);
+  ctx.fillStyle = '#F2F2F2';
+  ctx.font = '900 92px sans-serif';
+  ctx.fillText(pB.name.toUpperCase(), 540, 1260);
+  ctx.fillStyle = '#8C8C8C';
+  ctx.font = '700 42px sans-serif';
+  ctx.fillText(pB.ppg.toFixed(1) + ' PPG · ' + pB.pf + ' PF', 540, 1360);
+
+  ctx.fillStyle = '#E4E932';
+  ctx.font = '900 36px sans-serif';
+  ctx.fillText('EVERYONE IN.', 540, 1740);
+  ctx.fillStyle = '#8C8C8C';
+  ctx.font = '600 26px sans-serif';
+  ctx.fillText('NBL AMERICANO SERIES · 1080×1920', 540, 1800);
+}
+
+function renderArchive() {
+  document.getElementById('archChampName').textContent = ARCHIVE_S01.champion.name + ' ' + ARCHIVE_S01.champion.legacy_badge;
+  document.getElementById('archChampStats').textContent =
+    ARCHIVE_S01.champion.ppg.toFixed(1) + ' PPG · ' + ARCHIVE_S01.champion.pf + ' PF · ' +
+    Math.round(ARCHIVE_S01.champion.win_rate * 100) + '% Win Rate';
+
+  document.getElementById('archAwards').innerHTML = ARCHIVE_S01.awards.map(a =>
+    '<div class="award-box"><div class="tag">' + escapeHtml(a.label) + '</div><div class="name">' + escapeHtml(a.winner) + '</div><div class="stat">' + escapeHtml(a.stat) + '</div></div>'
+  ).join('');
+
+  document.getElementById('archMoments').innerHTML = ARCHIVE_S01.iconic_moments.map(m =>
+    '<div class="feed-item"><div><span class="badge solar" style="margin-right:6px;">' + escapeHtml(m.round) + '</span><strong>' + escapeHtml(m.title) + '</strong></div><div class="note">' + escapeHtml(m.detail) + '</div></div>'
+  ).join('');
+
+  document.getElementById('archStandings').innerHTML = ARCHIVE_S01.final_standings.map(s =>
+    '<tr><td><strong>' + s.rank + '</strong></td><td>' + escapeHtml(s.name) + (s.badge ? ' <span class="badge solar" style="padding:1px 5px;font-size:9px;">' + escapeHtml(s.badge) + '</span>' : '') + '</td><td><strong>' + s.ppg.toFixed(1) + '</strong></td><td>' + s.pf + '</td><td style="color:var(--solar);">+' + s.diff + '</td></tr>'
+  ).join('');
+}
+
+// Init selects
+['quoteAuthor', 'rivA', 'rivB'].forEach((id, idx) => {
+  const el = document.getElementById(id);
+  el.innerHTML = PLAYERS.map(p => '<option value="' + p.id + '">' + escapeHtml(p.name) + '</option>').join('');
+  if (idx === 2) el.selectedIndex = 2;
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + t));
+  });
+});
+
+// Quote form
+document.getElementById('quoteForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = document.getElementById('quoteInput').value.trim().slice(0, 80);
+  if (!q) return;
+  const authorObj = PLAYERS.find(p => p.id === document.getElementById('quoteAuthor').value) || PLAYERS[0];
+  MATCHES.push({
+    matchId: reconcileNextId(MATCHES),
+    round: MATCHES.length + 1,
+    court: 'Center Court',
+    text: 'Quote Capsule Update',
+    score: 'LIVE',
+    quote: q,
+    author: authorObj.name
+  });
+  document.getElementById('quoteInput').value = '';
+  renderLive();
+});
+
+// Rivalry studio
+document.getElementById('btnDrawRivalry').addEventListener('click', drawRivalryCard);
+document.getElementById('btnDownloadRivalry').addEventListener('click', () => {
+  drawRivalryCard();
+  const link = document.createElement('a');
+  link.download = 'nbl_rivalry_card_1080x1920.png';
+  link.href = document.getElementById('rivalryCanvas').toDataURL('image/png');
+  link.click();
+});
+
+// Oracle board
+let votes = { A: 11, B: 9 };
+let userPick = null;
+document.querySelectorAll('.oracle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pick = btn.getAttribute('data-pick');
+    if (userPick) votes[userPick] -= 1;
+    userPick = pick;
+    votes[pick] += 1;
+    document.querySelectorAll('.oracle-btn').forEach(b => b.classList.toggle('picked', b === btn));
+    const total = votes.A + votes.B;
+    const pA = Math.round((votes.A / total) * 100);
+    const pB = 100 - pA;
+    document.getElementById('votePctA').textContent = pA + '%';
+    document.getElementById('votePctB').textContent = pB + '%';
+    document.getElementById('voteBarA').style.width = pA + '%';
+    document.getElementById('voteBarB').style.width = pB + '%';
+    document.getElementById('oracleStatus').textContent = 'Tebakan kamu tercatat: TIM ' + pick + ' (mode simulasi non-liga).';
+  });
+});
+
+renderLive();
+renderArchive();
+drawRivalryCard();
+</script>
+<svg id="sg05-hub-wm" aria-hidden="true" viewBox="0 0 100 100" fill="none" style="position:fixed;right:-90px;bottom:-90px;width:360px;height:360px;opacity:0.05;pointer-events:none;z-index:0;"><path d="M 15 60 V 15 H 85 V 85 H 40" stroke="#F2F2F2" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/><circle cx="50" cy="50" r="11" fill="#E4E932"/></svg>
+</body>
+</html>
